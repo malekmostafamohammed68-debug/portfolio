@@ -1,0 +1,100 @@
+@media screen and (min-width: 576px) {
+    .sm-25 {
+        width: 25%;
+    }
+    .sm-33 {
+        width: 33.3333%;
+    }
+    .sm-50 {
+        width: 50%;
+    }
+    .sm-100 {
+        width: 100%;
+    }
+    .sm-d-none {
+        display: none;
+    }
+    .sm-d-block {
+        display: block;
+    }
+}
+
+@media screen and (min-width: 768px) {
+    .md-25 {
+        width: 25%;
+    }
+    .md-33 {
+        width: 33.3333%;
+    }
+    .md-50 {
+        width: 50%;
+    }
+    .md-100 {
+        width: 100%;
+    }
+    .md-d-none {
+        display: none;
+    }
+    .md-d-block {
+        display: block;
+    }
+}
+
+@media screen and (min-width: 992px) {
+    .lg-25 { width: 25%; } 
+    .lg-30 {width: 30%;}
+
+    .lg-33 { width: 33.3333%; } 
+    .lg-45 {width: 45%;}
+
+    .lg-50 {
+        width: 50%;
+    }
+    .lg-100 {
+        width: 100%;
+    }
+    .lg-d-none {
+        display: none;
+    }
+    .lg-d-block {
+        display: block;
+    }
+}
+
+@media screen and (min-width: 1200px) {
+    .xl-25 {width: 25%;}
+    .xl-30 {width: 30%;}
+    .xl-45 {width: 45%;}
+
+    .xl-33 {width: 33.3333%;}
+    .xl-50 { width: 50%; }
+    .xl-100 { width: 100%; }
+    .xl-d-none { display: none; }
+    .xl-d-block { display: block; }
+    .xl-d-flex { display: flex;}
+}
+
+
+@media screen and (min-width: 1400px) {
+    
+    .xxl-25 {
+        width: 25%;
+    }
+    .xxl-33 {
+        width: 33.3333%;
+    }
+    .xxl-50 {
+        width: 50%;
+    }
+    .xxl-100 {
+        width: 100%;
+    }
+
+    /* فئات إخفاء/إظهار (Display Utility Classes) */
+    .xxl-d-none {
+        display: none;
+    }
+    .xxl-d-block {
+        display: block;
+    }
+}

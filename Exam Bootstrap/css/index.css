@@ -1,0 +1,458 @@
+/* ضبط نوع الخط واللون العام */
+.navbar {
+    padding: 15px 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.nav-link {
+    color: #4b5563 !important; /* لون رمادي غامق هادئ */
+    font-weight: 500;
+    margin: 0 10px;
+    transition: color 0.3s ease;
+}
+
+/* التأثير عند الوقوف على الرابط (Hover) */
+.nav-link:hover {
+    color: #7c3aed !important; /* لون بنفسجي */
+}
+
+/* الرابط النشط (Home) مع الخط السفلي */
+.active-link {
+    color: #4338ca !important; /* اللون البنفسجي الغامق */
+    border-bottom: 2px solid #4338ca;
+    padding-bottom: 2px;
+}
+
+/* تنسيق القائمة المنسدلة لتشبه الصورة */
+.dropdown-toggle::after {
+    vertical-align: middle;
+    margin-left: 5px;
+    border-top: 0.3em solid;
+    border-right: 0.3em solid transparent;
+    border-left: 0.3em solid transparent;
+}
+
+
+/* لجعل المنيو تفتح بعرض الصفحة */
+.dropdown-mega.position-static {
+    position: static !important;
+}
+
+.dropdown-mega .dropdown-menu {
+    left: 0;
+    right: 0;
+    border-radius: 0 0 15px 15px; /* تدوير الحواف السفلية فقط */
+}
+
+/* أحجام خطوط إضافية */
+.extra-small {
+    font-size: 0.75rem;
+}
+
+/* تنسيق الروابط داخل المنيو */
+.mega-list li {
+    padding: 8px 0;
+}
+
+.mega-list a {
+    text-decoration: none;
+    color: #4b5563;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.mega-list a:hover {
+    color: #7c3aed;
+}
+
+/* تأثير الظل الخفيف للصور في اللوكيشن */
+.bg-dark-overlay {
+    background: rgba(0, 0, 0, 0.3);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* تأكد من استدعاء أيقونات بوتستراب */
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css");
+
+img{
+    width: 100%;
+}
+.hero-section {
+    /* وضع الصورة كخلفية مع طبقة لونية غامقة */
+    background: linear-gradient(rgba(45, 35, 99, 0.75), rgba(45, 35, 99, 0.75)), 
+                url('../images/hero-bg-img.png'); 
+    
+    background-size: cover;       /* تجعل الصورة تغطي المساحة بالكامل */
+    background-position: center;  /* توسيط الصورة */
+    background-repeat: no-repeat;
+    min-height: 100vh;           /* تجعل القسم يأخذ طول الشاشة بالكامل */
+    padding: 100px 0;            /* مساحة داخلية إضافية */
+}
+
+/* لتنسيق الكارت الأبيض */
+.search-card {
+    background-color: rgba(255, 255, 255, 0.98); /* أبيض مائل للشفافية بسيط جداً */
+    border-radius: 15px;
+    border: none;
+}
+
+/* لون الزر البنفسجي */
+.custom-btn {
+    background-color: #9b87f5;
+    border: none;
+    transition: 0.3s;
+}
+
+.custom-btn:hover {
+    background-color: #7e69d4;
+}
+
+/* قسم الإحصائيات الملتصق */
+.stats-overlap {
+    background-color: rgba(45, 35, 99, 0.9); /* نفس درجة لون الخلفية أو أغمق قليلاً */
+    margin-top: -60px; /* سحب القسم للأعلى ليلتصق بالكارت */
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* خط رفيع للفصل إذا أردت */
+}
+
+/* تنسيق الأرقام لتبدو مثل الصورة */
+.stats-overlap h2 {
+    font-size: 2.2rem;
+    letter-spacing: -1px;
+}
+
+
+/* تحسين شكل الكارت */
+.property-card {
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.property-card:hover {
+    transform: translateY(-5px);
+}
+
+.property-card img {
+    height: 220px;
+    object-fit: cover;
+}
+
+/* عداد الصور فوق الصورة */
+.photo-count {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+/* لون الأزرار والنصوص الأساسية */
+.text-primary, .btn-primary {
+    color: #4b56d2 !important; /* لون أزرق قريب من الصورة */
+}
+.btn-primary {
+    background-color: #4b56d2 !important;
+    border-color: #4b56d2 !important;
+    color: white !important;
+}
+
+.card-title {
+    font-size: 1.1rem;
+    color: #333;
+}
+
+/* تنسيق الـ Tabs العلوي */
+.nav-pills .nav-link {
+    color: #6c757d;
+    font-weight: 500;
+    border-radius: 0;
+    padding: 10px 20px;
+}
+
+.nav-pills .nav-link.active {
+    background-color: transparent !important;
+    color: #4b56d2 !important;
+    border-bottom: 3px solid #4b56d2;
+}
+
+/* تنسيق صناديق الأيقونات */
+.icon-box {
+    width: 45px;
+    height: 45px;
+    background-color: #f8f9fa;
+    color: #4b56d2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+/* بطاقة الإحصائيات فوق الصورة */
+.stats-badge {
+    position: absolute;
+    bottom: 20px;
+    left: -20px;
+    background: white;
+    padding: 15px 25px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+}
+
+.bg-success-light { background-color: #e8f5e9; }
+
+/* الخلفية البنفسجية للسكشن */
+.testimonial-section {
+    background: linear-gradient(135deg, #1a237e 0%, #311b92 100%);
+    padding: 100px 0;
+}
+
+/* تصميم الكارت الأبيض */
+.testimonial-card {
+    max-width: 850px;
+    border-radius: 20px;
+    position: relative;
+}
+
+/* تخصيص النقط في الأسفل */
+.carousel-indicators [button] {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin: 0 5px;
+}
+
+/* تخصيص الأسهم */
+.carousel-control-prev, .carousel-control-next {
+    width: 5%;
+    opacity: 1;
+}
+
+.carousel-control-prev-icon, .carousel-control-next-icon {
+    background-size: 50%;
+}
+
+/* تغيير لون العنوان الرئيسي */
+.text-primary-custom {
+    color: #4a59bd !important;
+  }
+  
+  /* ستايل كلمة HELP CENTER */
+  .help-center-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: bold;
+    color: #4a59bd;
+    border-bottom: 2px solid #4a59bd;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+  }
+  
+  /* تعديل شكل الأكورديون */
+  .custom-faq .accordion-item {
+    overflow: hidden; /* عشان الحواف الدائرية تبان */
+  }
+  
+  .custom-faq .accordion-button {
+    background-color: white;
+    color: #333;
+    padding: 20px 25px;
+    font-size: 1.1rem;
+  }
+  
+  /* إخفاء اللون الأزرق الافتراضي للبوتستراب عند الضغط */
+  .custom-faq .accordion-button:focus {
+    box-shadow: none;
+    border-color: rgba(0,0,0,.125);
+  }
+  
+  .custom-faq .accordion-button:not(.collapsed) {
+    background-color: white;
+    color: #333;
+    box-shadow: none;
+  }
+  
+  /* تخصيص المسافات داخل نص الإجابة */
+  .accordion-body {
+    padding: 0 25px 25px 25px;
+    line-height: 1.7;
+  }
+
+  .contact-info-card {
+    background-color: var(--bg-light);
+    border: 1px solid #edf2f7;
+}
+
+.icon-box {
+    color: var(--primary-purple);
+    font-size: 1.2rem;
+}
+
+/* الكرت البنفسجي */
+.connect-card {
+    background: linear-gradient(135deg, #a28ef0, #8e73e6);
+}
+
+.social-icons a {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    background: white;
+    color: var(--primary-purple);
+}
+
+/* تنسيق الفورم */
+.form-control:focus, .form-select:focus {
+    box-shadow: none;
+    background-color: #e9ecef !important;
+}
+
+.btn-purple {
+    background-color: var(--primary-purple);
+    color: white;
+    border: none;
+}
+
+.btn-purple:hover {
+    background-color: #7a5cd1;
+    color: white;
+}
+
+/* لجعل الـ Placeholder باهت مثل الصورة */
+::placeholder {
+    color: #adb5bd !important;
+    font-size: 0.9rem;
+}
+
+/* العنوان المتدرج */
+.gradient-text {
+    background: linear-gradient(45deg, #4a59bd, #d182e0, #f093fb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ستايل الكروت العلوية */
+.info-card {
+    background: white;
+    border-radius: 1.5rem;
+    transition: transform 0.3s ease;
+    border: 1px solid #eee;
+}
+.info-card:hover { transform: translateY(-5px); }
+
+.icon-wrapper {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1rem;
+    margin: 0 auto;
+    font-size: 1.5rem;
+}
+
+/* ألوان الأيقونات الناعمة */
+.bg-soft-blue { background: #eef2ff; color: #4f46e5; }
+.bg-soft-purple { background: #f5f3ff; color: #7c3aed; }
+.bg-soft-red { background: #fff1f2; color: #e11d48; }
+.bg-soft-cyan { background: #ecfeff; color: #0891b2; }
+
+/* الكرت البنفسجي */
+.social-box {
+    background: linear-gradient(135deg, #9f86f3, #7c5ce9);
+}
+.social-icon {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+.social-icon:hover { background: white; color: #7c5ce9; }
+
+/* الزر الأساسي */
+.btn-primary-custom {
+    background-color: #8c71e8;
+    color: white;
+    border: none;
+}
+.btn-primary-custom:hover {
+    background-color: #7a5cd1;
+    color: white;
+}
+
+/* تنسيق حقول الإدخال */
+.form-control:focus, .form-select:focus {
+    background-color: #f1f3f5 !important;
+    box-shadow: none;
+}
+
+.custom-footer {
+    background-color: #6146c6; /* نفس درجة البنفسجي في الصورة */
+    color: white;
+  }
+  
+  .footer-brand {
+    letter-spacing: 0.5px;
+  }
+  
+  .copyright {
+    font-size: 0.9rem;
+    opacity: 0.9;
+  }
+  
+  /* تنسيق أزرار السوشيال ميديا */
+  .social-btn {
+    background: rgba(255, 255, 255, 0.15); /* شفافية بسيطة زي الصورة */
+    color: white;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px; /* حواف دائرية خفيفة */
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  
+  .social-btn:hover {
+    background: white;
+    color: #6146c6;
+    transform: translateY(-2px);
+  }
+  
+  .footer-divider {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .footer-tagline {
+    opacity: 0.8;
+    font-size: 0.85rem;
+  }
+  
+  .heart {
+    font-size: 14px;
+  }

@@ -1,0 +1,517 @@
+/* --- ألوان سينمائية فاخرة ومتغيرات النظام --- */
+:root {
+    --bg-main: #f8fafc;
+    --bg-surface: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --primary: #4f46e5;
+    --primary-glow: rgba(79, 70, 229, 0.15);
+    --border-color: #e2e8f0;
+    --glass-bg: rgba(255, 255, 255, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --shadow-spec: 0 20px 40px rgba(15, 23, 42, 0.05);
+}
+
+
+
+body.dark-mode {
+    --bg-main: #030712;
+    --bg-surface: #0b0f19;
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    --primary: #6366f1;
+    --primary-glow: rgba(99, 102, 241, 0.25);
+    --border-color: #1f2937;
+    --glass-bg: rgba(11, 15, 25, 0.75);
+    --glass-border: rgba(31, 41, 55, 0.5);
+    --shadow-spec: 0 25px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* --- ريسيت وإعدادات أساسية --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    transition: background-color 0.5s ease, color 0.5s ease;
+    overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+/* --- القائمة العلوية بتأثير زجاجي (Glassmorphism) --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    backdrop-filter: blur(16px);
+    background: var(--glass-bg);
+    border-bottom: 1px solid var(--glass-border);
+    z-index: 999;
+    transition: background 0.5s, border 0.5s;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.logo span { color: var(--primary); }
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-size: 0.95rem;
+    font-weight: 500;
+    opacity: 0.8;
+    transition: color 0.3s, opacity 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+    opacity: 1;
+}
+
+.theme-btn {
+    background: none;
+    border: none;
+    color: var(--text-main);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.theme-btn:hover { transform: scale(1.15); }
+
+/* --- الـ Hero Section والخط اليدوي للأمضاء --- */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+}
+
+.hero-content { max-width: 55%; }
+
+/* تنسيق الإمضاء */
+.signature-container {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.8rem;
+    color: var(--primary);
+    margin-bottom: 15px;
+    display: inline-block;
+}
+
+.cursor {
+    animation: blink 0.8s infinite;
+    font-family: sans-serif;
+    margin-left: 3px;
+}
+
+@keyframes blink { 0%, 100% { opacity:1 } 50% { opacity:0 } }
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.highlight { color: var(--primary); }
+
+.hero-content p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
+
+/* أزرار احترافية */
+.hero-buttons { display: flex; gap: 20px; }
+
+.btn {
+    padding: 14px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn.primary {
+    background-color: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 10px 25px var(--primary-glow);
+}
+
+.btn.secondary {
+    border: 2px solid var(--border-color);
+    color: var(--text-main);
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px var(--primary-glow);
+}
+
+/* --- حاوية الدمج ثلاثية الأبعاد --- */
+.blob-wrapper {
+    position: relative;
+    width: 450px;
+    height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* تحضير الحاوية لتأثيرات العمق البصري */
+    perspective: 1000px; 
+}
+
+/* --- الطبقة الخلفية (الـ Blob المتحرك) --- */
+.morphing-blob {
+    position: absolute;
+    width: 85%;
+    height: 85%;
+    background: linear-gradient(135deg, var(--primary), #a855f7);
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    animation: morph 10s ease-in-out infinite alternate;
+    box-shadow: var(--shadow-spec);
+    z-index: 1;
+    /*تحتالصورة*/transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    -webkit-border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    -moz-border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    -ms-border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    -o-border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    -webkit-animation: morph 10s ease-in-out infinite alternate;
+}
+
+/* --- الطبقة الأمامية (صورتك الـ PNG الشفافة البارزة) --- */
+.popout-image {
+    position: absolute;
+    bottom: 15px;
+    /*يرتكزأسفلالـblobقليلاًليخلقعمقاً*/width: 90%;
+    height: auto;
+    max-height: 115%;
+    /*يسمحللصورة(رأسك)بالخروجفوقحدودالـblob*/z-index: 2;
+    /*فوقالـblob*/object-fit: cover;
+    /*أهمخطوة:;
+    ظلواقعييفصلجسدكعنالخلفيةالمتحركة*/filter: drop-shadow(0 20px 25px rgba(0, 0, 0, 0.45));
+    /*حركةناعمةجداًعندالتفاعل*/transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275),                 filter 0.5s ease;
+    pointer-events: none;
+     /* لضمان عدم إعاقة حركة الماوس */:;
+    -webkit-filter: drop-shadow(0 20px 25px rgba(0, 0, 0, 0.45));
+}
+
+/* حاوية كروت التك */
+.frames-wrapper {
+    position: relative;
+    width: 450px;
+    height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: floatAnimation 6s ease-in-out infinite;
+    -webkit-animation: floatAnimation 6s ease-in-out infinite;
+}
+
+/* الإعدادات المشتركة للإطارات الخلفية */
+.tech-frame {
+    position: absolute;
+    width: 280px;
+    height: 360px;
+    border-radius: 24px;
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* الإطار الملون الخلفي العميق */
+.frame-bg {
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    transform: rotate(-6deg) translateZ(-20px);
+    opacity: 0.8;
+    z-index: 1;
+}
+
+/* الإطار الزجاجي الوسيط */
+.frame-glass {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    transform: rotate(4deg);
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.25);
+    z-index: 2;
+}
+
+/* صورتك الشفافة لتبرز فوق كل الكروت */
+.frame-popout-image {
+    position: absolute;
+    bottom: 0;
+    width: 95%;
+    height: auto;
+    z-index: 3;
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.4));
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none;
+}
+
+/* أنيميشن الطفو الرأسي الناعم (Floating Motion) */
+@keyframes floatAnimation {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* تأثير التفاعل والـ Parallax الاحترافي عند الحرك فوق الحاوية */
+.frames-wrapper:hover .frame-popout-image {
+    transform: scale(1.05) translateY(-5px);
+    filter: drop-shadow(0 30px 45px rgba(0, 0, 0, 0.6));
+}
+
+.frames-wrapper:hover .frame-bg {
+    transform: rotate(-12deg) scale(1.02) translateX(-10px);
+}
+
+.frames-wrapper:hover .frame-glass {
+    transform: rotate(8deg) scale(1.04) translateX(10px);
+    border-color: rgba(59, 130, 246, 0.4);
+}
+
+/* ضبط المقاسات للموبايل */
+@media (max-width: 968px) {
+    .frames-wrapper { width: 320px; height: 350px; }
+    .tech-frame { width: 200px; height: 260px; }
+}
+
+/* --- تصميم أقسام الموقع المشتركة --- */
+.section {
+    padding: 120px 8%;
+}
+
+.section-header {
+    margin-bottom: 60px;
+}
+
+.section-header h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+.accent-line {
+    width: 60px;
+    height: 4px;
+    background-color: var(--primary);
+    margin-top: 10px;
+    border-radius: 2px;
+}
+
+/* --- قسم الـ About --- */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+}
+
+.about-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-spec);
+}
+
+.about-card h3 { margin-bottom: 20px; color: var(--primary); }
+.about-card p { color: var(--text-muted); line-height: 1.8; }
+
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.skill-tag {
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.3s;
+}
+
+.skill-tag:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+}
+
+/* --- كروت المشاريع الاحترافية --- */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+}
+
+.project-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-spec);
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+}
+
+.project-visual {
+    height: 220px;
+    background: linear-gradient(135deg, var(--border-color), var(--primary-glow));
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.project-card:hover .project-visual { opacity: 1; }
+
+.project-body { padding: 30px; }
+.project-body h3 { margin-bottom: 12px; font-size: 1.3rem; }
+.project-body p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 25px; }
+
+.project-action {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap 0.3s;
+}
+
+.project-card:hover .project-action { gap: 12px; }
+
+/* --- قسم تواصل معي المتطور --- */
+.contact-wrapper {
+    background: linear-gradient(145deg, var(--bg-surface), var(--glass-bg));
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    padding: 60px;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 50px;
+    box-shadow: var(--shadow-spec);
+}
+
+.contact-details h2 { font-size: 2.5rem; margin-bottom: 20px; }
+.contact-details p { color: var(--text-muted); line-height: 1.7; }
+
+.contact-form { display: flex; flex-direction: column; gap: 20px; }
+.input-row { display: flex; gap: 20px; }
+
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 16px 22px;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.contact-form input:focus, .contact-form textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px var(--primary-glow);
+}
+
+/* --- الفوتر --- */
+.footer { padding: 40px 8%; background-color: var(--bg-main); }
+.footer-divider { width: 100%; height: 1px; background-color: var(--border-color); margin-bottom: 30px; }
+.footer-core { display: flex; justify-content: space-between; align-items: center; color: var(--text-muted); font-size: 0.9rem; }
+.footer-socials { display: flex; gap: 20px; }
+.footer-socials a { color: var(--text-muted); font-size: 1.1rem; transition: color 0.3s; }
+.footer-socials a:hover { color: var(--primary); }
+
+/* --- الزر العائم الذكي للتمرير العكسي --- */
+.smart-scroll-btn {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    width: 55px;
+    height: 55px;
+    background-color: var(--primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    z-index: 1000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.smart-scroll-btn i { transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); }
+.smart-scroll-btn.scroll-down i { transform: rotate(180deg); } /* قلب السهم بالكامل للأسفل */
+.smart-scroll-btn:hover { transform: scale(1.08) translateY(-3px); }
+
+/* --- أنيميشنات الظهور التدريجي (Scroll Reveal) --- */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s cubic-bezier(0.215, 0.610, 0.355, 1), transform 1s cubic-bezier(0.215, 0.610, 0.355, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 1s cubic-bezier(0.215, 0.610, 0.355, 1) forwards;
+}
+
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+
+@keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+/* ================= التجاوبية مع الموبايل (RESPONSIVE) ================= */
+@media (max-width: 968px) {
+    .hero { flex-direction: column-reverse; justify-content: center; text-align: center; gap: 50px; padding-top: 140px; }
+    .hero-content { max-width: 100%; }
+    .hero-buttons { justify-content: center; }
+    .morphing-blob { width: 300px; height: 300px; }
+    .about-grid, .contact-wrapper { grid-template-columns: 1fr; }
+    .nav-links { display: none; } /* يفضل دمج هامبرجر منيو لاحقاً */
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 { font-size: 2.3rem; }
+    .contact-wrapper { padding: 30px; }
+    .input-row { flex-direction: column; }
+    .smart-scroll-btn { bottom: 25px; right: 25px; width: 48px; height: 48px; }
+}
